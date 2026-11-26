@@ -1,8 +1,8 @@
 import { createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
-import styles from "./split.module.css";
+import styles from "./styles.module.css";
 
-export interface SplitProps {
+export interface HorizontalSplitProps {
   left: JSX.Element;
   right: JSX.Element;
   initial?: number;
@@ -10,8 +10,8 @@ export interface SplitProps {
 
 const clamp = (n: number) => Math.min(0.9, Math.max(0.1, n));
 
-export default function Split(props: SplitProps) {
-  const [ratio, setRatio] = createSignal(props.initial ?? 0.5);
+export default function HorizontalSplit(props: HorizontalSplitProps) {
+  const [ratio, setRatio] = createSignal(clamp(props.initial ?? 0.5));
   const leftPaneId = createUniqueId();
   let containerRef!: HTMLDivElement;
 
@@ -32,7 +32,7 @@ export default function Split(props: SplitProps) {
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
-    const step = e.shiftKey ? 0.01 : 0.05;
+    const step = e.shiftKey ? 0.01 : 0.1;
 
     switch (e.key) {
       case "ArrowLeft":
@@ -40,6 +40,15 @@ export default function Split(props: SplitProps) {
         break;
       case "ArrowRight":
         setRatio((r) => clamp(r + step));
+        break;
+      case "Home":
+        setRatio(0.1);
+        break;
+      case "End":
+        setRatio(0.9);
+        break;
+      case "Enter":
+        setRatio(clamp(props.initial ?? 0.5));
         break;
       default:
         return;

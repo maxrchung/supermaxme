@@ -1,0 +1,30 @@
+.container {
+    border: 1px solid white;
+    display: flex;
+    flex-direction: column;
+    height: 300px;
+    margin: 50px;
+    position: relative;
+    width: 500px;
+}
+
+.split {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.splitter {
+    border: 1px solid red;
+    cursor: row-resize;
+    position: absolute;
+    touch-action: none;
+    transform: translateY(-50%);
+    user-select: none;
+    width: 100%;
+
+    &::before {
+        content: "";
+        inset: -12px 0;
+        position: absolute;
+    }
+}
