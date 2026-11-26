@@ -1,12 +1,10 @@
 .container {
-    margin: 50px;
-
-    width: 500px;
     border: 1px solid white;
-    position: relative;
-
     display: flex;
     flex-direction: row;
+    margin: 50px;
+    position: relative;
+    width: 500px;
 }
 
 .split {
@@ -15,18 +13,17 @@
 }
 
 .splitter {
-    height: 100%;
     border: 1px solid red;
-    position: absolute;
-    transform: translateX(-50%);
     cursor: col-resize;
-
-    touch-action: none;
-    user-select: none;
-}
-
-.splitter::before {
-    content: "";
+    height: 100%;
     position: absolute;
-    inset: 0 -12px;
+    touch-action: none;
+    transform: translateX(-50%);
+    user-select: none;
+
+    &::before {
+        content: "";
+        inset: 0 -12px;
+        position: absolute;
+    }
 }
