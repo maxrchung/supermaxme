@@ -19,6 +19,7 @@
     height: 100%;
     border: 1px solid red;
     position: absolute;
+    transform: translateX(-50%);
     cursor: col-resize;
 
     touch-action: none;
