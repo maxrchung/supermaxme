@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal, createUniqueId } from "solid-js";
 import type { JSX } from "@solidjs/web";
 import styles from "./split.module.css";
 
@@ -8,14 +8,17 @@ export interface SplitProps {
   initial?: number;
 }
 
+const clamp = (n: number) => Math.min(0.9, Math.max(0.1, n));
+
 export default function Split(props: SplitProps) {
   const [ratio, setRatio] = createSignal(props.initial ?? 0.5);
+  const leftPaneId = createUniqueId();
   let containerRef!: HTMLDivElement;
 
   const updateSplit = (clientX: number) => {
     const rect = containerRef.getBoundingClientRect();
     const next = (clientX - rect.left) / rect.width;
-    setRatio(Math.min(0.9, Math.max(0.1, next)));
+    setRatio(clamp(next));
   };
 
   const onPointerDown = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
@@ -28,9 +31,26 @@ export default function Split(props: SplitProps) {
     updateSplit(e.clientX);
   };
 
+  const onKeyDown = (e: KeyboardEvent) => {
+    const step = e.shiftKey ? 0.01 : 0.05;
+
+    switch (e.key) {
+      case "ArrowLeft":
+        setRatio((r) => clamp(r - step));
+        break;
+      case "ArrowRight":
+        setRatio((r) => clamp(r + step));
+        break;
+      default:
+        return;
+    }
+
+    e.preventDefault();
+  };
+
   return (
     <div class={styles.container} ref={containerRef}>
-      <div class={styles.split} style={{ width: `${ratio() * 100}%` }}>
+      <div id={leftPaneId} class={styles.split} style={{ width: `${ratio() * 100}%` }}>
         {props.left}
       </div>
 
@@ -41,8 +61,17 @@ export default function Split(props: SplitProps) {
       <div
         class={styles.splitter}
         style={{ left: `${ratio() * 100}%` }}
+        role="separator"
+        tabindex={0}
+        aria-orientation="vertical"
+        aria-valuenow={Math.round(ratio() * 100)}
+        aria-valuemin={10}
+        aria-valuemax={90}
+        aria-label="Resize panels"
+        aria-controls={leftPaneId}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
+        onKeyDown={onKeyDown}
       />
     </div>
   );

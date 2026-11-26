@@ -7,7 +7,7 @@
     width: 500px;
 }
 
-.split {
+.panel {
     min-width: 0;
     overflow: hidden;
 }
