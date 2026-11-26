@@ -1,0 +1,32 @@
+.container {
+    margin: 50px;
+
+    width: 500px;
+    border: 1px solid white;
+    position: relative;
+
+    display: flex;
+    flex-direction: row;
+}
+
+.left,
+.right {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.splitter {
+    height: 100%;
+    border: 1px solid red;
+    position: absolute;
+    cursor: col-resize;
+
+    touch-action: none;
+    user-select: none;
+}
+
+.splitter::before {
+    content: "";
+    position: absolute;
+    inset: 0 -12px;
+}

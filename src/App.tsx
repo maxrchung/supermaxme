@@ -1,15 +1,40 @@
-import styles from "./App.module.css";
+import { createSignal } from "solid-js";
+import styles from "./split.module.css"
+
 
 export default function App() {
+  const [left, setLeft] = createSignal(0.2);
+  let containerRef!: HTMLDivElement;
+
+  const updateSplit = (clientX: number) => {
+    const rect = containerRef.getBoundingClientRect();
+    const ratio = (clientX - rect.left) / rect.width;
+    setLeft(Math.min(0.95, Math.max(0.05, ratio)));
+  };
+
+  const onPointerDown = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    updateSplit(e.clientX);
+  };
+
+  const onPointerMove = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    updateSplit(e.clientX);
+  };
+
   return (
     <main>
-      <iframe
-        class={styles.iframe}
-        src="https://www.youtube.com/embed/ovzWmFTnhUU?autoplay=1&mute=0&playsinline=1&loop=1"
-        title="【DDR SN】 MAX 300 (Super-Max-Me Mix) / Jondi & Spesh [DOUBLE CHALLENGE] 譜面確認+Clap"
-        allow="autoplay; fullscreen"
-        referrerpolicy="strict-origin-when-cross-origin"
-      />
+      <div class={styles.container} ref={containerRef}>
+        <div class={styles.left} style={{ width: `${left() * 100}%` }}>
+          hello
+        </div>
+
+        <div class={styles.right} style={{ width: `${(1 - left()) * 100}%` }}>
+          world
+        </div>
+
+        <div class={styles.splitter} style={{ left: `${left() * 100}%` }} onPointerDown={onPointerDown} onPointerMove={onPointerMove} />
+      </div>
     </main>
   );
 }
