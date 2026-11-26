@@ -9,7 +9,7 @@ export default function App() {
   const updateSplit = (clientX: number) => {
     const rect = containerRef.getBoundingClientRect();
     const ratio = (clientX - rect.left) / rect.width;
-    setLeft(Math.min(0.95, Math.max(0.05, ratio)));
+    setLeft(Math.min(0.9, Math.max(0.1, ratio)));
   };
 
   const onPointerDown = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
@@ -25,11 +25,11 @@ export default function App() {
   return (
     <main>
       <div class={styles.container} ref={containerRef}>
-        <div class={styles.left} style={{ width: `${left() * 100}%` }}>
+        <div class={styles.split} style={{ width: `${left() * 100}%` }}>
           hello
         </div>
 
-        <div class={styles.right} style={{ width: `${(1 - left()) * 100}%` }}>
+        <div class={styles.split} style={{ width: `${(1 - left()) * 100}%` }}>
           world
         </div>
 

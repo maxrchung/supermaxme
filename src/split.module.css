@@ -9,8 +9,7 @@
     flex-direction: row;
 }
 
-.left,
-.right {
+.split {
     min-width: 0;
     overflow: hidden;
 }
