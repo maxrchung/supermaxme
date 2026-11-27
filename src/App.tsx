@@ -8,7 +8,7 @@ export default function App() {
       <HorizontalSplit
         left={<VerticalSplit top="metadata" bottom="image" initial={0.5} />}
         right="video"
-        initial={0.2}
+        initial={0.3}
       />
     </main>
   );
