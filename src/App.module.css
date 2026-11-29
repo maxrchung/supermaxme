@@ -1,6 +1,23 @@
-.main {
+main {
   border: 1px solid gray;
+  display: flex;
+  flex-direction: column;
   height: 100dvh;
+}
+
+.titleBar {
+  align-items: center;
+  background: black;
+  color: white;
+  display: flex;
+  flex-shrink: 0;
+  height: 32px;
+  padding-inline: 8px;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
 }
 
 .media {
