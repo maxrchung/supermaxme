@@ -21,12 +21,16 @@ export default function HorizontalSplit(props: HorizontalSplitProps) {
     setRatio(clamp(next));
   };
 
-  const onPointerDown = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+  const onPointerDown = (
+    e: PointerEvent & { currentTarget: HTMLDivElement },
+  ) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     updateSplit(e.clientX);
   };
 
-  const onPointerMove = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+  const onPointerMove = (
+    e: PointerEvent & { currentTarget: HTMLDivElement },
+  ) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     updateSplit(e.clientX);
   };
@@ -59,7 +63,11 @@ export default function HorizontalSplit(props: HorizontalSplitProps) {
 
   return (
     <div class={styles.container} ref={containerRef}>
-      <div id={leftPaneId} class={styles.split} style={{ width: `${ratio() * 100}%` }}>
+      <div
+        id={leftPaneId}
+        class={styles.split}
+        style={{ width: `${ratio() * 100}%` }}
+      >
         {props.left}
       </div>
 

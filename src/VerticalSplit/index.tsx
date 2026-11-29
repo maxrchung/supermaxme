@@ -21,12 +21,16 @@ export default function VerticalSplit(props: VerticalSplitProps) {
     setRatio(clamp(next));
   };
 
-  const onPointerDown = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+  const onPointerDown = (
+    e: PointerEvent & { currentTarget: HTMLDivElement },
+  ) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     updateSplit(e.clientY);
   };
 
-  const onPointerMove = (e: PointerEvent & { currentTarget: HTMLDivElement }) => {
+  const onPointerMove = (
+    e: PointerEvent & { currentTarget: HTMLDivElement },
+  ) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     updateSplit(e.clientY);
   };
@@ -59,7 +63,11 @@ export default function VerticalSplit(props: VerticalSplitProps) {
 
   return (
     <div class={styles.container} ref={containerRef}>
-      <div id={topPaneId} class={styles.split} style={{ height: `${ratio() * 100}%` }}>
+      <div
+        id={topPaneId}
+        class={styles.split}
+        style={{ height: `${ratio() * 100}%` }}
+      >
         {props.top}
       </div>
 

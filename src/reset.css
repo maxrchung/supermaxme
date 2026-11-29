@@ -1,60 +1,10 @@
 @layer reset, base, theme, components, utilities;
 
 @layer reset {
-  :where(
-    html,
-    body,
-    div,
-    span,
-    main,
-    header,
-    footer,
-    nav,
-    section,
-    article,
-    aside,
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    p,
-    blockquote,
-    pre,
-    a,
-    ul,
-    ol,
-    li,
-    dl,
-    dt,
-    dd,
-    figure,
-    figcaption,
-    table,
-    thead,
-    tbody,
-    tfoot,
-    tr,
-    th,
-    td,
-    form,
-    fieldset,
-    legend,
-    label,
-    input,
-    button,
-    textarea,
-    select,
-    img,
-    picture,
-    video,
-    canvas,
-    svg,
-    dialog,
-    details,
-    summary
-  ) {
+
+  *,
+  *::before,
+  *::after {
     box-sizing: border-box;
   }
 
@@ -104,6 +54,8 @@
   :where(img, picture, video, canvas, svg) {
     display: block;
     max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
     block-size: auto;
   }
 

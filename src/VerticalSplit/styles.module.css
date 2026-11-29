@@ -1,30 +1,30 @@
 .container {
-    border: 1px solid white;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    position: relative;
-    width: 100%;
+  border: 1px solid white;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  width: 100%;
 }
 
 .split {
-    min-height: 0;
-    overflow: hidden;
-    width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
 }
 
 .splitter {
-    border: 1px solid red;
-    cursor: row-resize;
-    position: absolute;
-    touch-action: none;
-    transform: translateY(-50%);
-    user-select: none;
-    width: 100%;
+  border: 1px solid red;
+  cursor: row-resize;
+  position: absolute;
+  touch-action: none;
+  transform: translateY(-50%);
+  user-select: none;
+  width: 100%;
 
-    &::before {
-        content: "";
-        inset: -12px 0;
-        position: absolute;
-    }
+  &::before {
+    content: "";
+    inset: -12px 0;
+    position: absolute;
+  }
 }
