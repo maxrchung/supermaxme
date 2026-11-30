@@ -6,6 +6,13 @@ import VerticalSplit from "./VerticalSplit";
 const VOLUME_STORAGE_KEY = "volume";
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
+const formatTime = (seconds: number) => {
+  const total = Math.floor(seconds);
+  const mins = Math.floor(total / 60);
+  const secs = total % 60;
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+};
+
 export default function App() {
   let initialVolume = 1;
   try {
@@ -19,6 +26,9 @@ export default function App() {
   }
 
   const [volume, setVolume] = createSignal(initialVolume);
+  const [currentTime, setCurrentTime] = createSignal(0);
+  const [duration, setDuration] = createSignal(0);
+  let seeking = false;
   let video!: HTMLVideoElement;
 
   return (
@@ -80,9 +90,37 @@ export default function App() {
           }}
         />
 
-        <input type="range" min={0} max={1} step={0.01} onChange={(e) => {
-          video.currentTime = Number(e.target.value) * video.duration;
-        }} />
+        <input
+          type="range"
+          min={0}
+          max={duration()}
+          step="any"
+          value={currentTime()}
+          aria-label="Seek"
+          aria-valuetext={
+            duration() > 0
+              ? `${formatTime(currentTime())} of ${formatTime(duration())}`
+              : formatTime(currentTime())
+          }
+          onPointerDown={() => {
+            seeking = true;
+          }}
+          onPointerUp={() => {
+            seeking = false;
+          }}
+          onPointerCancel={() => {
+            seeking = false;
+          }}
+          onInput={(e) => setCurrentTime(Number(e.currentTarget.value))}
+          onChange={(e) => {
+            seeking = false;
+            const next = Number(e.currentTarget.value);
+            if (Number.isFinite(video.duration)) {
+              video.currentTime = next;
+            }
+            setCurrentTime(next);
+          }}
+        />
       </div>
 
       <div class={styles.content}>
@@ -109,6 +147,13 @@ export default function App() {
                 disableremoteplayback
                 // More natural easing
                 prop:volume={volume() <= 0 ? 0 : (0.99 * volume() + 0.01) ** 2.5}
+                onDurationChange={(e) => {
+                  const next = e.currentTarget.duration;
+                  setDuration(Number.isFinite(next) ? next : 0);
+                }}
+                onTimeUpdate={(e) => {
+                  if (!seeking) setCurrentTime(e.currentTarget.currentTime);
+                }}
               />
             </div>
           }
