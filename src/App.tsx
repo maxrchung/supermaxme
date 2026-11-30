@@ -1,8 +1,24 @@
+import { createSignal } from "solid-js";
 import styles from "./App.module.css";
 import HorizontalSplit from "./HorizontalSplit";
 import VerticalSplit from "./VerticalSplit";
 
+const VOLUME_STORAGE_KEY = "volume";
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
 export default function App() {
+  let initialVolume = 1;
+  try {
+    const raw = localStorage.getItem(VOLUME_STORAGE_KEY);
+    if (raw?.trim()) {
+      const parsed = Number(raw);
+      if (Number.isFinite(parsed)) initialVolume = clamp(parsed);
+    }
+  } catch {
+    // Fall back to default volume.
+  }
+
+  const [volume, setVolume] = createSignal(initialVolume);
   let video!: HTMLVideoElement;
 
   return (
@@ -47,9 +63,22 @@ export default function App() {
           Random
         </button>
 
-        <input type="range" min={0} max={1} step={0.01} onInput={(e) => {
-          video.volume = Number(e.target.value);
-        }} />
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={volume()}
+          aria-label="Volume"
+          aria-valuetext={`${Math.round(volume() * 100)}%`}
+          onInput={(e) => setVolume(clamp(Number(e.currentTarget.value)))}
+          onChange={(e) => {
+            localStorage.setItem(
+              VOLUME_STORAGE_KEY,
+              String(clamp(Number(e.currentTarget.value))),
+            );
+          }}
+        />
 
         <input type="range" min={0} max={1} step={0.01} onChange={(e) => {
           video.currentTime = Number(e.target.value) * video.duration;
@@ -71,7 +100,16 @@ export default function App() {
           }
           right={
             <div class={styles.media}>
-              <video src="supermaxme.mp4" ref={video} loop />
+              <video
+                src="supermaxme.mp4"
+                ref={video}
+                loop
+                playsinline
+                disablepictureinpicture
+                disableremoteplayback
+                // More natural easing
+                prop:volume={volume() <= 0 ? 0 : (0.99 * volume() + 0.01) ** 2.5}
+              />
             </div>
           }
           initial={0.3}
