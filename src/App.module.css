@@ -1,9 +1,13 @@
 html {
   --accent: #d62436;
+  --accent-dark: #9e1828;
+  --accent-light: #f25565;
   --bevel-shadow: #ab9793;
   --bg: #251b18;
   --border: #8e7973;
-  --selected-bg: #786560;
+  --border-subtle: #3f312d;
+  --header-bg: #1c1311;
+  --selected-bg: #52403c;
   --shadow: #140c0a;
   --text: #fff1f4;
   --text-secondary: #d4bec0;
@@ -321,7 +325,8 @@ main {
   }
 
   thead th {
-    border-bottom: 1px solid var(--border);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-subtle);
     border-right: 1px solid var(--border);
     font-weight: normal;
 
