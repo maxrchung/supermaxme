@@ -75,6 +75,7 @@ main {
 }
 
 .toolBar {
+  column-gap: 16px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -82,9 +83,8 @@ main {
   row-gap: 4px;
 
   .controls {
+    align-items: center;
     display: flex;
-    flex-wrap: wrap;
-    margin-right: 12px;
     margin-left: -4px;
 
     button {
@@ -93,6 +93,7 @@ main {
       border: 1px solid transparent;
       cursor: default;
       display: inline-flex;
+      flex-shrink: 0;
       justify-content: center;
       padding: 5px;
 
@@ -129,7 +130,6 @@ main {
     flex: 0 0 100px;
     height: 18px;
     margin: 0;
-    margin-right: 16px;
     min-width: 0;
     padding: 0;
 
@@ -172,6 +172,7 @@ main {
     flex: 1 1 0;
     height: 18px;
     margin: 0;
+    margin-left: 16px;
     min-width: 0;
     padding: 0;
 

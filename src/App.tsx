@@ -1,5 +1,6 @@
 import { createEffect, createSignal, createUniqueId } from "solid-js";
 import styles from "./App.module.css";
+import Spectrum from "./Spectrum";
 import {
   CloseIcon,
   NextIcon,
@@ -38,6 +39,8 @@ export default function App() {
   const [duration, setDuration] = createSignal(0);
   const [status, setStatus] = createSignal<"stopped" | "playing" | "paused">("stopped");
   const [selected, setSelected] = createSignal(false);
+  const [audioManaged, setAudioManaged] = createSignal(false);
+  const easedVolume = () => (volume() <= 0 ? 0 : (0.99 * volume() + 0.01) ** 2.5);
   const playlistId = createUniqueId();
   let seeking = false;
   let video!: HTMLVideoElement;
@@ -136,6 +139,13 @@ export default function App() {
           >
             <RandomIcon />
           </button>
+
+          <Spectrum
+            getVideo={() => video}
+            status={status()}
+            volume={easedVolume()}
+            onConnect={() => setAudioManaged(true)}
+          />
         </div>
 
         <div class={styles.sliders}>
@@ -287,7 +297,7 @@ export default function App() {
             disablepictureinpicture
             disableremoteplayback
             // More natural easing
-            prop:volume={volume() <= 0 ? 0 : (0.99 * volume() + 0.01) ** 2.5}
+            prop:volume={audioManaged() ? 1 : easedVolume()}
             onDurationChange={(e) => {
               const next = e.currentTarget.duration;
               setDuration(Number.isFinite(next) ? next : 0);
