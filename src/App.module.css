@@ -1,3 +1,8 @@
+html {
+  background: #202020;
+  color-scheme: dark;
+}
+
 main {
   border: 1px solid gray;
   display: flex;
@@ -60,8 +65,45 @@ main {
   }
 
   .volume {
+    appearance: none;
+    background: url("./icons/volume-track.svg") no-repeat center / 100% 100%;
+    border: 0;
     flex: 0 0 100px;
+    height: 18px;
+    margin: 0;
     min-width: 0;
+    padding: 0;
+
+    &::-webkit-slider-runnable-track {
+      background: transparent;
+      border: 0;
+      height: 18px;
+    }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #0078d7;
+      border: 0;
+      border-radius: 0;
+      height: 18px;
+      margin-block-start: 0;
+      width: 11px;
+    }
+
+    &::-moz-range-track {
+      background: transparent;
+      border: 0;
+      height: 18px;
+    }
+
+    &::-moz-range-thumb {
+      background: #0078d7;
+      border: 0;
+      border-radius: 0;
+      height: 18px;
+      width: 11px;
+    }
   }
 
   .seek {
