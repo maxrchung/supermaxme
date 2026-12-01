@@ -46,11 +46,23 @@ main {
     button {
       align-items: center;
       background: none;
-      border: none;
+      border: 1px solid transparent;
       cursor: default;
       display: inline-flex;
       justify-content: center;
-      padding: 6px;
+      padding: 5px;
+
+      &:hover {
+        border-color: white #a0a0a0 #a0a0a0 white;
+      }
+
+      &:active {
+        border-color: #a0a0a0 white white #a0a0a0;
+
+        svg {
+          translate: 1px 0;
+        }
+      }
 
       svg {
         color: var(--text-secondary);
