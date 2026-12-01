@@ -12,8 +12,15 @@ main {
   color: white;
   display: flex;
   flex-shrink: 0;
+  gap: 6px;
   height: 32px;
   padding-inline: 8px;
+
+  img {
+    flex-shrink: 0;
+    height: 16px;
+    width: 16px;
+  }
 }
 
 .toolBar {

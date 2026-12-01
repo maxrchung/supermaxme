@@ -1,4 +1,4 @@
-import { createSignal, createUniqueId } from "solid-js";
+import { createEffect, createSignal, createUniqueId } from "solid-js";
 import styles from "./App.module.css";
 import {
   NextIcon,
@@ -10,6 +10,7 @@ import {
 } from "./icons";
 
 const VOLUME_STORAGE_KEY = "volume";
+const PLAYING_TITLE = "Jondi & Spesh - MAX 300 (Super-Max-Me Mix) [supermaxme]";
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 const formatTime = (seconds: number) => {
@@ -39,9 +40,19 @@ export default function App() {
   let seeking = false;
   let video!: HTMLVideoElement;
 
+  createEffect(
+    () => (status() === "stopped" ? "supermaxme" : PLAYING_TITLE),
+    (title) => {
+      document.title = title;
+    },
+  );
+
   return (
     <main>
-      <div class={styles.titleBar}>supermaxme v0.0.1</div>
+      <div class={styles.titleBar}>
+        <img src="favicon.png" alt="" />
+        {status() === "stopped" ? "supermaxme v0.0.1" : PLAYING_TITLE}
+      </div>
 
       <div class={styles.toolBar}>
         <div class={styles.controls}>
