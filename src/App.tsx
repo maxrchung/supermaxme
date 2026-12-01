@@ -195,7 +195,7 @@ export default function App() {
       <div class={styles.content}>
         <div
           class={styles.playlist}
-          onClick={(e) => {
+          onPointerDown={(e) => {
             const cell = (e.target as Element).closest("tbody td");
             setSelected(Boolean(cell && !cell.classList.contains(styles.filler)));
           }}
