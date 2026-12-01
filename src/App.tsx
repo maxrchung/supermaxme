@@ -52,6 +52,20 @@ export default function App() {
     },
   );
 
+  createEffect(
+    () => status() === "playing",
+    (playing) => {
+      if (!playing) return;
+      let rafId = 0;
+      const tick = () => {
+        if (!seeking && video) setCurrentTime(video.currentTime);
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(rafId);
+    },
+  );
+
   return (
     <main>
       <div class={styles.titleBar}>
