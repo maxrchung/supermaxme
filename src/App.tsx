@@ -1,5 +1,13 @@
 import { createSignal, createUniqueId } from "solid-js";
 import styles from "./App.module.css";
+import {
+  NextIcon,
+  PauseIcon,
+  PlayIcon,
+  PreviousIcon,
+  RandomIcon,
+  StopIcon,
+} from "./icons";
 
 const VOLUME_STORAGE_KEY = "volume";
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
@@ -37,42 +45,72 @@ export default function App() {
 
       <div class={styles.toolBar}>
         <div class={styles.controls}>
-          <button onClick={() => {
-            video.pause();
-            video.currentTime = 0;
-            setStatus("stopped");
-          }}>
-            Stop
+          <button
+            type="button"
+            aria-label="Stop"
+            title="Stop"
+            onClick={() => {
+              video.pause();
+              video.currentTime = 0;
+              setStatus("stopped");
+            }}
+          >
+            <StopIcon />
           </button>
 
-          <button onClick={() => {
-            video.play();
-          }}>
-            Play
+          <button
+            type="button"
+            aria-label="Play"
+            title="Play"
+            onClick={() => {
+              video.play();
+            }}
+          >
+            <PlayIcon />
           </button>
 
-          <button onClick={() => {
-            video.pause();
-          }}>
-            Pause
+          <button
+            type="button"
+            aria-label="Pause"
+            title="Pause"
+            onClick={() => {
+              video.pause();
+            }}
+          >
+            <PauseIcon />
           </button>
 
-          <button onClick={() => {
-            video.currentTime = 0;
-          }}>
-            Previous
+          <button
+            type="button"
+            aria-label="Previous"
+            title="Previous"
+            onClick={() => {
+              video.currentTime = 0;
+            }}
+          >
+            <PreviousIcon />
           </button>
 
-          <button onClick={() => {
-            video.currentTime = 0;
-          }}>
-            Next
+          <button
+            type="button"
+            aria-label="Next"
+            title="Next"
+            onClick={() => {
+              video.currentTime = 0;
+            }}
+          >
+            <NextIcon />
           </button>
 
-          <button onClick={() => {
-            video.currentTime = 0;
-          }}>
-            Random
+          <button
+            type="button"
+            aria-label="Random"
+            title="Random"
+            onClick={() => {
+              video.currentTime = 0;
+            }}
+          >
+            <RandomIcon />
           </button>
         </div>
 
@@ -171,7 +209,11 @@ export default function App() {
                   }}
                 >
                   <td class={styles.playing}>
-                    {status() === "playing" ? "▶" : status() === "paused" ? "⏸" : ""}
+                    {status() === "playing" ? (
+                      <PlayIcon label="Playing" />
+                    ) : status() === "paused" ? (
+                      <PauseIcon label="Paused" />
+                    ) : null}
                   </td>
 
                   <td>Jondi &amp; Spesh</td>
