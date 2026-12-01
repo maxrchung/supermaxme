@@ -18,7 +18,7 @@ main {
   display: flex;
   flex-shrink: 0;
   gap: 6px;
-  height: 32px;
+  height: 30px;
   padding-inline: 8px;
 
   img {
@@ -32,12 +32,15 @@ main {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  gap: 2px;
-  padding: 2px;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding: 4px 8px;
 
   .controls {
     display: flex;
     flex-wrap: wrap;
+    margin-right: 8px;
+    margin-left: -4px;
 
     button {
       align-items: center;
@@ -46,9 +49,7 @@ main {
       cursor: default;
       display: inline-flex;
       justify-content: center;
-      min-block-size: 24px;
-      min-inline-size: 24px;
-      padding: 4px;
+      padding: 6px;
 
       svg {
         color: #fa4836;
@@ -72,6 +73,7 @@ main {
     flex: 0 0 100px;
     height: 18px;
     margin: 0;
+    margin-right: 8px;
     min-width: 0;
     padding: 0;
 
@@ -108,8 +110,51 @@ main {
   }
 
   .seek {
+    appearance: none;
+    background: transparent;
+    border: 0;
     flex: 1 1 0;
+    height: 18px;
+    margin: 0;
     min-width: 0;
+    padding: 0;
+
+    &::-webkit-slider-runnable-track {
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid gray;
+      border-left: 1px solid black;
+      border-right: 1px solid gray;
+      border-top: 1px solid black;
+      height: 8px;
+    }
+
+    &::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #fa4836;
+      border: 0;
+      border-radius: 0;
+      height: 18px;
+      margin-block-start: -6px;
+      width: 11px;
+    }
+
+    &::-moz-range-track {
+      background: rgba(0, 0, 0, 0.2);
+      border-bottom: 1px solid gray;
+      border-left: 1px solid black;
+      border-right: 1px solid gray;
+      border-top: 1px solid black;
+      height: 8px;
+    }
+
+    &::-moz-range-thumb {
+      background: #fa4836;
+      border: 0;
+      border-radius: 0;
+      height: 18px;
+      width: 11px;
+    }
   }
 
   @media (width > 800px) {
