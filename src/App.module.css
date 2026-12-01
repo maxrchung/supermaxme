@@ -30,11 +30,83 @@ main {
   height: 100%;
   justify-content: center;
   width: 100%;
+
+  img,
+  video {
+    height: 100%;
+    object-fit: contain;
+    width: 100%;
+  }
 }
 
-img,
-video {
+.playlist {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  object-fit: contain;
+  min-height: 0;
   width: 100%;
+
+  .tabs {
+    border-bottom: 1px solid gray;
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .tab {
+    border-right: 1px solid gray;
+    padding: 2px 8px;
+  }
+
+  .tableWrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  table {
+    border-spacing: 0;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 2px 8px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  thead th {
+    border-bottom: 1px solid gray;
+    border-right: 1px solid gray;
+    font-weight: normal;
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  tbody tr {
+    cursor: default;
+    user-select: none;
+
+    &:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+  }
+
+  .playing {
+    text-align: center;
+    width: 1%;
+  }
+
+  .duration {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    width: 1%;
+  }
+
+  .filler {
+    padding: 0;
+    width: 100%;
+  }
 }
