@@ -37,6 +37,7 @@ export default function App() {
   const [currentTime, setCurrentTime] = createSignal(0);
   const [duration, setDuration] = createSignal(0);
   const [status, setStatus] = createSignal<"stopped" | "playing" | "paused">("stopped");
+  const [selected, setSelected] = createSignal(false);
   const playlistId = createUniqueId();
   let seeking = false;
   let video!: HTMLVideoElement;
@@ -192,7 +193,13 @@ export default function App() {
       </div>
 
       <div class={styles.content}>
-        <div class={styles.playlist}>
+        <div
+          class={styles.playlist}
+          onClick={(e) => {
+            const cell = (e.target as Element).closest("tbody td");
+            setSelected(Boolean(cell && !cell.classList.contains(styles.filler)));
+          }}
+        >
           <div class={styles.tabs}>
             <div id={playlistId} class={styles.tab}>
               Default Playlist
@@ -226,9 +233,22 @@ export default function App() {
 
               <tbody>
                 <tr
-                  onDblClick={() => {
+                  class={selected() ? styles.selected : undefined}
+                  tabindex={0}
+                  onDblClick={(e) => {
+                    if ((e.target as Element).closest(`.${styles.filler}`)) return;
                     video.currentTime = 0;
                     video.play();
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      setSelected(true);
+                      video.currentTime = 0;
+                      video.play();
+                    } else if (e.key === " ") {
+                      e.preventDefault();
+                      setSelected((prev) => !prev);
+                    }
                   }}
                 >
                   <td class={styles.playing}>

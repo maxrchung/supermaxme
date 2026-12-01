@@ -3,10 +3,6 @@ html {
   --text-secondary: #c0c0c0;
   background: #202020;
   color-scheme: dark;
-
-  @media (forced-colors: active) {
-    --accent: Highlight;
-  }
 }
 
 main {
@@ -25,10 +21,6 @@ main {
   gap: 6px;
   height: 30px;
   padding-inline-start: 8px;
-
-  @media (forced-colors: active) {
-    color: HighlightText;
-  }
 
   img {
     flex-shrink: 0;
@@ -346,6 +338,14 @@ main {
 
     td:has(+ .filler) {
       border-right: 1px solid var(--text-secondary);
+    }
+
+    &.selected {
+      color: white;
+
+      td:not(.filler) {
+        background: #767676;
+      }
     }
   }
 
