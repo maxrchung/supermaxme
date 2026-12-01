@@ -40,6 +40,9 @@ main {
   }
 
   .title {
+    font-size: inherit;
+    font-weight: normal;
+    line-height: inherit;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -110,7 +113,6 @@ main {
       }
 
       svg {
-        color: var(--accent);
         height: 14px;
         width: 14px;
       }
@@ -269,7 +271,7 @@ main {
   border-bottom: 2px solid var(--border);
   grid-area: artwork;
 
-  @media (width >=800px) {
+  @media (width > 800px) {
     border-bottom: 0;
     border-right: 2px solid var(--border);
   }
@@ -289,7 +291,7 @@ main {
   min-width: 0;
   width: 100%;
 
-  @media (width >=800px) {
+  @media (width > 800px) {
     border-right: 2px solid var(--border);
   }
 
@@ -367,7 +369,6 @@ main {
     width: 1%;
 
     svg {
-      color: var(--accent);
       height: 14px;
       margin-inline: auto;
       width: 14px;

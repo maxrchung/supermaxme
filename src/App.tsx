@@ -55,10 +55,10 @@ export default function App() {
   return (
     <main>
       <div class={styles.titleBar}>
-        <img src="favicon.png" alt="" />
-        <span class={styles.title}>
+        <img src="favicon.png" alt="" width={16} height={16} />
+        <h1 class={styles.title}>
           {status() === "stopped" ? "supermaxme v0.0.1" : PLAYING_TITLE}
-        </span>
+        </h1>
 
         <a
           class={styles.close}
@@ -70,7 +70,7 @@ export default function App() {
         </a>
       </div>
 
-      <div class={styles.toolBar}>
+      <div class={styles.toolBar} role="toolbar" aria-label="Playback controls">
         <div class={styles.controls}>
           <button
             type="button"
@@ -90,7 +90,7 @@ export default function App() {
             aria-label="Play"
             title="Play"
             onClick={() => {
-              video.play();
+              video.play().catch(() => { });
             }}
           >
             <PlayIcon />
@@ -160,10 +160,14 @@ export default function App() {
             aria-valuetext={`${Math.round(volume() * 100)}%`}
             onInput={(e) => setVolume(clamp(Number(e.currentTarget.value)))}
             onChange={(e) => {
-              localStorage.setItem(
-                VOLUME_STORAGE_KEY,
-                String(clamp(Number(e.currentTarget.value))),
-              );
+              try {
+                localStorage.setItem(
+                  VOLUME_STORAGE_KEY,
+                  String(clamp(Number(e.currentTarget.value))),
+                );
+              } catch {
+                // Ignore storage errors.
+              }
             }}
           />
 
@@ -225,15 +229,15 @@ export default function App() {
             <table>
               <thead>
                 <tr>
-                  <th class={styles.playing}>
+                  <th class={styles.playing} scope="col">
                     Playing
                   </th>
 
-                  <th>Artist</th>
+                  <th scope="col">Artist</th>
 
-                  <th>Title</th>
+                  <th scope="col">Title</th>
 
-                  <th class={styles.duration}>
+                  <th class={styles.duration} scope="col">
                     Duration
                   </th>
 
@@ -248,13 +252,13 @@ export default function App() {
                   onDblClick={(e) => {
                     if ((e.target as Element).closest(`.${styles.filler}`)) return;
                     video.currentTime = 0;
-                    video.play();
+                    video.play().catch(() => { });
                   }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
                       setSelected(true);
                       video.currentTime = 0;
-                      video.play();
+                      video.play().catch(() => { });
                     } else if (e.key === " ") {
                       e.preventDefault();
                       setSelected((prev) => !prev);
@@ -285,13 +289,20 @@ export default function App() {
         </div>
 
         <div class={[styles.media, styles.artwork]}>
-          <img src="supermaxme.png" />
+          <img
+            src="supermaxme.png"
+            alt="MAX 300 (Super-Max-Me Mix) album artwork"
+            width={512}
+            height={512}
+            fetchpriority="high"
+          />
         </div>
 
         <div class={[styles.media, styles.video]}>
           <video
             src="supermaxme.mp4"
             ref={video}
+            preload="metadata"
             loop
             playsinline
             disablepictureinpicture
