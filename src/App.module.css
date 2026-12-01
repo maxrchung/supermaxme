@@ -1,5 +1,4 @@
 html {
-  --accent: #fa4836;
   background: #202020;
   color-scheme: dark;
 }
@@ -14,7 +13,7 @@ main {
 
 .titleBar {
   align-items: center;
-  background: var(--accent);
+  background: black;
   color: white;
   display: flex;
   flex-shrink: 0;
@@ -53,7 +52,7 @@ main {
       padding: 6px;
 
       svg {
-        color: var(--accent);
+        color: white;
         height: 14px;
         width: 14px;
       }
@@ -87,7 +86,7 @@ main {
     &::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      background: var(--accent);
+      background: #0078d7;
       border: 0;
       border-radius: 0;
       height: 18px;
@@ -102,7 +101,7 @@ main {
     }
 
     &::-moz-range-thumb {
-      background: var(--accent);
+      background: #0078d7;
       border: 0;
       border-radius: 0;
       height: 18px;
@@ -132,7 +131,7 @@ main {
     &::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      background: var(--accent);
+      background: #0078d7;
       border: 0;
       border-radius: 0;
       height: 18px;
@@ -150,7 +149,7 @@ main {
     }
 
     &::-moz-range-thumb {
-      background: var(--accent);
+      background: #0078d7;
       border: 0;
       border-radius: 0;
       height: 18px;
@@ -289,7 +288,7 @@ main {
     width: 1%;
 
     svg {
-      color: var(--accent);
+      color: white;
       height: 14px;
       margin-inline: auto;
       width: 14px;
