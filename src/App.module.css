@@ -253,6 +253,7 @@ main {
     flex: 1;
     min-height: 0;
     overflow: auto;
+    padding-left: 1px;
   }
 
   table {
@@ -281,6 +282,18 @@ main {
     color: var(--text-secondary);
     cursor: default;
     user-select: none;
+
+    td:not(.filler) {
+      border-block: 1px solid var(--text-secondary);
+    }
+
+    td:first-child {
+      border-left: 1px solid var(--text-secondary);
+    }
+
+    td:has(+ .filler) {
+      border-right: 1px solid var(--text-secondary);
+    }
   }
 
   .playing {
