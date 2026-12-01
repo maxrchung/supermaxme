@@ -41,7 +41,7 @@ export default function App() {
   let video!: HTMLVideoElement;
 
   createEffect(
-    () => (status() === "stopped" ? "supermaxme" : PLAYING_TITLE),
+    () => (status() === "stopped" ? "supermaxme v0.0.1" : PLAYING_TITLE),
     (title) => {
       document.title = title;
     },
