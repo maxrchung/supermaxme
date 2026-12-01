@@ -95,3 +95,19 @@ export function RandomIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 10 10"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1"
+      role={props.label ? "img" : undefined}
+      aria-label={props.label}
+      aria-hidden={props.label ? undefined : "true"}
+    >
+      <path d="M0.5 0.5L9.5 9.5M9.5 0.5L0.5 9.5" />
+    </svg>
+  );
+}

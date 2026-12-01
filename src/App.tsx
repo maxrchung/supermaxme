@@ -1,6 +1,7 @@
 import { createEffect, createSignal, createUniqueId } from "solid-js";
 import styles from "./App.module.css";
 import {
+  CloseIcon,
   NextIcon,
   PauseIcon,
   PlayIcon,
@@ -51,7 +52,18 @@ export default function App() {
     <main>
       <div class={styles.titleBar}>
         <img src="favicon.png" alt="" />
-        {status() === "stopped" ? "supermaxme v0.0.1" : PLAYING_TITLE}
+        <span class={styles.title}>
+          {status() === "stopped" ? "supermaxme v0.0.1" : PLAYING_TITLE}
+        </span>
+
+        <a
+          class={styles.close}
+          href="https://github.com/maxrchung/supermaxme"
+          aria-label="Close"
+          title="Close"
+        >
+          <CloseIcon />
+        </a>
       </div>
 
       <div class={styles.toolBar}>
