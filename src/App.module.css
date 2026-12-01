@@ -159,7 +159,7 @@ main {
     background: gray;
     color: black;
     margin-left: 2px;
-    padding: 2px 6px;
+    padding: 0 6px;
   }
 
   .tableWrapper {
