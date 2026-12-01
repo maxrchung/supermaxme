@@ -46,8 +46,8 @@ main {
       padding: 4px;
 
       svg {
-        height: 16px;
-        width: 16px;
+        height: 14px;
+        width: 14px;
       }
     }
   }
@@ -204,9 +204,9 @@ main {
     width: 1%;
 
     svg {
-      height: 16px;
+      height: 14px;
       margin-inline: auto;
-      width: 16px;
+      width: 14px;
     }
   }
 
