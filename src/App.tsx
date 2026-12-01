@@ -259,6 +259,12 @@ export default function App() {
           />
         </div>
       </div>
+
+      <div class={styles.statusBar}>
+        {status() === "stopped"
+          ? "Playback stopped."
+          : `AAC | 131 kbps | 44100 Hz | stereo | ${formatTime(currentTime())} / ${formatTime(duration())}`}
+      </div>
     </main>
   );
 }

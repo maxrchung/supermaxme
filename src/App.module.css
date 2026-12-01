@@ -3,6 +3,7 @@ main {
   display: flex;
   flex-direction: column;
   height: 100dvh;
+  font-size: 12px;
 }
 
 .titleBar {
@@ -213,4 +214,9 @@ main {
     padding: 0;
     width: 100%;
   }
+}
+
+.statusBar {
+  font-variant-numeric: tabular-nums;
+  padding: 2px 4px;
 }
