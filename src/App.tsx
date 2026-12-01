@@ -58,7 +58,7 @@ export default function App() {
       if (!playing) return;
       let rafId = 0;
       const tick = () => {
-        if (!seeking && video) setCurrentTime(video.currentTime);
+        if (!seeking && video && !video.seeking) setCurrentTime(video.currentTime);
         rafId = requestAnimationFrame(tick);
       };
       rafId = requestAnimationFrame(tick);
@@ -328,7 +328,9 @@ export default function App() {
               setDuration(Number.isFinite(next) ? next : 0);
             }}
             onTimeUpdate={(e) => {
-              if (!seeking) setCurrentTime(e.currentTarget.currentTime);
+              if (!seeking && !e.currentTarget.seeking) {
+                setCurrentTime(e.currentTarget.currentTime);
+              }
             }}
             onPlay={() => setStatus("playing")}
             onPause={() => {

@@ -134,6 +134,7 @@ main {
     margin: 0;
     min-width: 0;
     padding: 0;
+    touch-action: pan-y;
 
     &::-webkit-slider-runnable-track {
       background: transparent;
@@ -177,6 +178,7 @@ main {
     margin-left: 16px;
     min-width: 0;
     padding: 0;
+    touch-action: pan-y;
 
     &::-webkit-slider-runnable-track {
       background: rgb(20 12 10 / 0.25);
