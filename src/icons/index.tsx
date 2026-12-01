@@ -33,7 +33,7 @@ export function StopIcon(props: IconProps) {
       aria-hidden={props.label ? undefined : "true"}
     >
       <IconGradient id={gradientId} />
-      <rect x="2" y="2" width="12" height="12" />
+      <rect x="3" y="3" width="10" height="10" />
     </svg>
   );
 }
