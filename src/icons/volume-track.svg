@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 18" preserveAspectRatio="none">
-  <polygon points="0,14 100,4 100,14" fill="rgba(0,0,0,0.2)" />
-  <line x1="0" y1="13.5" x2="100" y2="4" stroke="black" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-  <polyline points="0,14 99.5,14 99.5,4" fill="none" stroke="gray" stroke-width="1" vector-effect="non-scaling-stroke" />
+  <polygon points="0,14 100,4 100,14" fill="rgba(20, 12, 10, 0.25)" />
+  <line x1="0" y1="13.5" x2="100" y2="4" stroke="#140c0a" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+  <polyline points="0,14 99.5,14 99.5,4" fill="none" stroke="#8e7973" stroke-width="1" vector-effect="non-scaling-stroke" />
 </svg>
