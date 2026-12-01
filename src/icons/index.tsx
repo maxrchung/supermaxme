@@ -84,14 +84,14 @@ export function RandomIcon(props: IconProps) {
       aria-label={props.label}
       aria-hidden={props.label ? undefined : "true"}
     >
-      <polygon points="1,3 7.5,8 1,13" />
+      <polygon points="0.5,2 9.5,8 0.5,14" />
       <path
-        d="M8.5 5C8.5 2.5 14 2.5 14 5C14 7.2 11.25 7.2 11.25 9.2V10.5"
+        d="M9 4.8C9 2.2 14.5 2.2 14.5 4.8C14.5 6.8 11.75 7.2 11.75 9.2V10.5"
         fill="none"
         stroke="currentColor"
         stroke-width="2"
       />
-      <rect x="10.25" y="12.2" width="2" height="2" />
+      <rect x="10.75" y="12.2" width="2" height="2" />
     </svg>
   );
 }
