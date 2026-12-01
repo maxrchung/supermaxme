@@ -33,7 +33,7 @@ export default function App() {
 
   return (
     <main>
-      <div class={styles.titleBar}>supermaxme</div>
+      <div class={styles.titleBar}>supermaxme v0.0.1</div>
 
       <div class={styles.toolBar}>
         <button onClick={() => {
