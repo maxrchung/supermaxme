@@ -14,6 +14,8 @@ html {
   background: var(--bg);
   color: var(--text);
   color-scheme: dark;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 main {
@@ -343,7 +345,6 @@ main {
   tbody tr {
     color: var(--text-secondary);
     cursor: default;
-    user-select: none;
 
     td:not(.filler) {
       border-block: 1px solid var(--text-secondary);
