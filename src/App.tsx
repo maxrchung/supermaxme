@@ -235,7 +235,6 @@ export default function App() {
 
           <div
             class={styles.tableWrapper}
-            tabindex={0}
             role="region"
             aria-labelledby={playlistId}
           >
