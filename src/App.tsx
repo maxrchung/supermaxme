@@ -224,8 +224,7 @@ export default function App() {
         <div
           class={styles.playlist}
           onPointerDown={(e) => {
-            const cell = (e.target as Element).closest("tbody td");
-            setSelected(Boolean(cell && !cell.classList.contains(styles.filler)));
+            setSelected(Boolean((e.target as Element).closest("tbody td")));
           }}
         >
           <div class={styles.tabs}>
@@ -254,8 +253,6 @@ export default function App() {
                   <th class={styles.duration} scope="col">
                     Duration
                   </th>
-
-                  <th class={styles.filler} aria-hidden="true" />
                 </tr>
               </thead>
 
@@ -263,8 +260,7 @@ export default function App() {
                 <tr
                   class={selected() ? styles.selected : undefined}
                   tabindex={0}
-                  onDblClick={(e) => {
-                    if ((e.target as Element).closest(`.${styles.filler}`)) return;
+                  onDblClick={() => {
                     video.currentTime = 0;
                     video.play().catch(() => { });
                   }}
@@ -294,8 +290,6 @@ export default function App() {
                   <td class={styles.duration}>
                     {duration() > 0 ? formatTime(duration()) : ""}
                   </td>
-
-                  <td class={styles.filler} aria-hidden="true" />
                 </tr>
               </tbody>
             </table>

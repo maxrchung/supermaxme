@@ -313,6 +313,13 @@ main {
   }
 
   .tableWrapper {
+    --header-height: 25px;
+    background: linear-gradient(
+      to bottom,
+      var(--header-bg) 0 calc(var(--header-height) - 1px),
+      var(--border-subtle) calc(var(--header-height) - 1px) var(--header-height),
+      transparent var(--header-height)
+    ) local;
     flex: 1;
     min-height: 0;
     overflow: auto;
@@ -321,7 +328,7 @@ main {
 
   table {
     border-spacing: 0;
-    width: 100%;
+    width: max-content;
   }
 
   th,
@@ -336,17 +343,14 @@ main {
     border-bottom: 1px solid var(--border-subtle);
     border-right: 1px solid var(--border);
     font-weight: normal;
-
-    &:last-child {
-      border-right: 0;
-    }
+    height: var(--header-height);
   }
 
   tbody tr {
     color: var(--text-secondary);
     cursor: default;
 
-    td:not(.filler) {
+    td {
       border-block: 1px solid var(--text-secondary);
     }
 
@@ -354,14 +358,14 @@ main {
       border-left: 1px solid var(--text-secondary);
     }
 
-    td:has(+ .filler) {
+    td:last-child {
       border-right: 1px solid var(--text-secondary);
     }
 
     &.selected {
       color: var(--text);
 
-      td:not(.filler) {
+      td {
         background: var(--selected-bg);
       }
     }
@@ -369,7 +373,6 @@ main {
 
   .playing {
     text-align: center;
-    width: 1%;
 
     svg {
       height: 14px;
@@ -381,12 +384,6 @@ main {
   .duration {
     font-variant-numeric: tabular-nums;
     text-align: right;
-    width: 1%;
-  }
-
-  .filler {
-    padding: 0;
-    width: 100%;
   }
 }
 
